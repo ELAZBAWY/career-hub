@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronDown, LogIn, LogOut, Menu, X } from "lucide-react";
+import { ChevronDown, LogIn, LogOut, Menu, X, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { auth, onAuthStateChanged, signOut } from "@/lib/firebase/auth";
 import { getUserProfile } from "@/lib/firebase/firestore";
