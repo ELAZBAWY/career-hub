@@ -345,12 +345,12 @@ function RightPanel() {
           <div className="flex items-center justify-between">
             <label className="text-sm font-medium text-heading">Password</label>
 
-            <Link
+            {/* <Link
               href="/forgot-password"
               className="text-sm font-semibold text-button hover:opacity-75 transition-opacity"
             >
               Forgot password?
-            </Link>
+            </Link> */}
           </div>
 
           <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-3 bg-gray-50 focus-within:ring-2 focus-within:ring-button/20 focus-within:border-button transition">
