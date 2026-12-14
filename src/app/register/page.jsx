@@ -252,6 +252,13 @@ function RightPanel() {
       return;
     }
 
+    if (!auth) {
+      setError(
+        "Firebase Authentication is not configured. Please add your NEXT_PUBLIC_FIREBASE_* keys to .env.local and restart the dev server.",
+      );
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -274,29 +281,37 @@ function RightPanel() {
       // 3. Save Register data
       //    inside the same Firestore document
       //    used by the Onboarding
-      await createUserProfile(uid, {
-        personalContact: {
-          firstName,
-          lastName,
-          workEmail: email.trim(),
-        },
+      try {
+        await createUserProfile(uid, {
+          personalContact: {
+            firstName,
+            lastName,
+            workEmail: email.trim(),
+          },
 
-        professionalIdentity: {
-          targetRole: specialization,
-        },
+          professionalIdentity: {
+            targetRole: specialization,
+          },
 
-        workPreferences: {
-          minimumSalary: salary[0],
-        },
-      });
+          workPreferences: {
+            minimumSalary: salary[0],
+          },
+        });
+      } catch (profileError) {
+        console.error(
+          "Profile creation error after account creation:",
+          profileError?.code,
+          profileError?.message,
+          profileError,
+        );
+      }
 
       setSuccess("Account created successfully.");
 
       // 4. Go to onboarding
-      // 4. Go to onboarding
       router.push("/onboarding");
     } catch (error) {
-      console.error("Registration error:", error);
+      console.error("Registration error:", error?.code, error?.message, error);
 
       const errorMessages = {
         "auth/email-already-in-use":
@@ -315,6 +330,9 @@ function RightPanel() {
 
         "auth/operation-not-allowed":
           "Email registration is currently unavailable. Please try again later.",
+
+        "auth/invalid-api-key":
+          "Firebase API key is invalid. Please check NEXT_PUBLIC_FIREBASE_API_KEY in .env.local.",
       };
 
       setError(

@@ -2,7 +2,7 @@ import { getFirestore, doc, setDoc, getDoc, deleteDoc } from "firebase/firestore
 
 import app from "./config";
 
-const db = getFirestore(app);
+const db = app ? getFirestore(app) : null;
 
 export const createUserProfile = async (uid, userData) => {
   await setDoc(doc(db, "users", uid), userData, {

@@ -171,7 +171,7 @@ export default function ProfileDetailsEditor() {
 
   if (loading) return <section className="rounded-xl border border-gray-100 bg-white p-5"><div className="h-5 w-48 animate-pulse rounded bg-gray-100" /><div className="mt-4 h-24 animate-pulse rounded bg-gray-50" /></section>;
 
-  return <section className="space-y-3 rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+  return <section className="space-y-3 mb-5 rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
     <div><h2 className="text-sm font-semibold text-heading">Profile details</h2><p className="mt-1 text-[10px] text-over">Edit your CareerHub profile. Changes are saved to your existing users/{auth.currentUser?.uid || "uid"} document.</p></div>
     {message && <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs text-button">{message}</p>}
 

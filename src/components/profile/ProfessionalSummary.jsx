@@ -96,7 +96,7 @@ export default function ProfessionalSummary() {
   return (
     <section className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center  justify-between">
         <h2 className="flex items-center gap-2 text-sm font-medium text-heading">
           <span className="text-button">▣</span>
           Professional Summary
@@ -165,8 +165,6 @@ export default function ProfessionalSummary() {
           {summary || "No professional summary added yet."}
         </p>
       )}
-
-
     </section>
   );
 }
